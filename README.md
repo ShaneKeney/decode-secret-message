@@ -1,15 +1,17 @@
 # Decode Secret Message
 
-Decode a secret message hidden inside a published Google Doc. The doc contains
-a table of `(x, character, y)` rows; when those characters are placed on a 2D
-grid and printed in a fixed-width font, they spell out a sequence of uppercase
-letters.
+A TypeScript solution to the "Decoding a Secret Message" coding exercise.
 
-Written in TypeScript (Node 18+).
+Given the URL of a published Google Doc containing a table of
+`(x-coordinate, character, y-coordinate)` rows, this program fetches the doc,
+rebuilds the 2D grid, and prints the hidden uppercase-letter message in
+fixed-width font.
+
+Single file, single exported function, no framework noise. Requires Node 18+.
 
 ## Spec
 
-A single function, `decodeSecretMessage(url)`, that:
+One function, `decodeSecretMessage(url)`, that:
 
 1. Takes a string URL pointing at a published Google Doc, and
 2. Prints the decoded grid of characters to stdout, displaying correctly
@@ -26,7 +28,7 @@ npm install
 
 ## Run
 
-Via CLI (preferred):
+Via CLI:
 
 ```bash
 npm run decode -- "https://docs.google.com/document/d/e/<id>/pub"
@@ -42,16 +44,27 @@ await decodeSecretMessage(
 );
 ```
 
-A compiled binary is also available after `npm run build`:
+Compiled output (after `npm run build`):
 
 ```bash
 npm run build
 node dist/index.js "<url>"
 ```
 
+## Example
+
+Running against the sample doc:
+
+```bash
+npm run decode -- "https://docs.google.com/document/d/e/2PACX-1vSvM5gDlNvt7npYHhp_XfsJvuntUhq184By5xO_pA4b_gCWeXb6dM6ZxwN8rE6S4ghUsCj2VKR21oEP/pub"
+```
+
+prints a 7-letter banner made of `█` and `░` characters.
+
 ## Tests
 
-A small offline self-test verifies the parser and the y-axis flip:
+A small offline self-test covers the parser and the y-axis flip (no network
+required):
 
 ```bash
 npm test
@@ -73,8 +86,15 @@ table as an HTML `<table>` whose cells contain `<p>` tags. The parser:
 1. Tries to read every row of every `<table>`, treating the first row as a
    header (`x-coordinate`, `Character`, `y-coordinate`) and each subsequent
    row as a data point.
-2. Falls back to scanning a flat stream of `<p>`/`<span>` tokens for the same
-   header triple followed by groups of three values.
+2. Falls back to scanning a flat stream of `<p>` / `<span>` tokens for the
+   same header triple followed by groups of three values.
 
 Both strategies tolerate the zero-width characters and stray whitespace that
 Google Docs occasionally emits.
+
+## Tech
+
+- TypeScript with strict mode + `noUncheckedIndexedAccess`
+- Built-in `fetch` (Node 18+)
+- [`cheerio`](https://cheerio.js.org/) for HTML parsing
+- `ts-node` for development; `tsc` for production builds
