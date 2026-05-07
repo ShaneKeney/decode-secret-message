@@ -1,0 +1,33 @@
+{
+  "name": "decode-secret-message",
+  "version": "1.0.0",
+  "description": "Decode a secret message hidden in a published Google Doc by parsing character coordinates and printing the grid.",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "decode-secret-message": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node --loader ts-node/esm src/index.ts",
+    "decode": "node --loader ts-node/esm src/index.ts",
+    "test": "node --loader ts-node/esm src/selftest.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "google-doc",
+    "decode",
+    "grid",
+    "puzzle",
+    "typescript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2"
+  }
+}
